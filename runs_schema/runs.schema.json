@@ -1,0 +1,94 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "bigyo-labrobot/runs.schema.json",
+  "title": "Laborrobot-ütemező – futásnapló (runs.json) v1.0",
+  "type": "object",
+  "required": ["schema_version", "meta", "instances", "variants", "runs"],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {"const": "1.0"},
+
+    "meta": {
+      "type": "object",
+      "required": ["project", "created", "seeds", "budget_evals", "versions"],
+      "properties": {
+        "project": {"type": "string"},
+        "created": {"type": "string", "description": "ISO 8601 időpont"},
+        "author": {"type": "string"},
+        "seeds": {"type": "array", "items": {"type": "integer"}, "minItems": 1,
+                   "description": "A rögzített seed-lista; minden változat ugyanezt használja"},
+        "budget_evals": {"type": "integer", "minimum": 1,
+                          "description": "Fitneszhívás-költségvetés futásonként (mindenkinek azonos)"},
+        "versions": {"type": "object", "additionalProperties": {"type": "string"}},
+        "notes": {"type": "string"}
+      }
+    },
+
+    "instances": {
+      "type": "object",
+      "description": "Kulcs = példányazonosító, pl. n10_ref, n15_s1",
+      "additionalProperties": {
+        "type": "object",
+        "required": ["n", "P", "D", "W"],
+        "properties": {
+          "n": {"type": "integer", "minimum": 1},
+          "gen_seed": {"type": ["integer", "null"], "description": "B1 generátor seedje; null = kézi/referencia"},
+          "P": {"type": "array", "items": {"type": "integer", "minimum": 0}},
+          "D": {"type": "array", "items": {"type": "integer"}},
+          "W": {"type": "array", "items": {"type": "integer", "minimum": 0}},
+          "optimum": {"type": ["number", "null"], "description": "DP-optimum (n ≤ 20), különben null"},
+          "best_known": {"type": ["number", "null"], "description": "n = 25: legjobb ismert költség"},
+          "edd_order": {"type": "array", "items": {"type": "integer"}},
+          "edd_cost": {"type": "number"}
+        }
+      }
+    },
+
+    "variants": {
+      "type": "object",
+      "description": "Kulcs = változatazonosító, pl. ga, evl_a0.2, evl_noelite, random",
+      "additionalProperties": {
+        "type": "object",
+        "required": ["algo", "params"],
+        "properties": {
+          "algo": {"enum": ["GA", "EVL", "RANDOM"]},
+          "label": {"type": "string", "description": "Ábrákon megjelenő név"},
+          "params": {"type": "object"},
+          "group": {"type": "string", "description": "main | alpha_sweep | ablation | baseline …"}
+        }
+      }
+    },
+
+    "runs": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["variant", "instance", "seed", "history", "final", "solution", "evals_used"],
+        "additionalProperties": false,
+        "properties": {
+          "variant": {"type": "string"},
+          "instance": {"type": "string"},
+          "seed": {"type": "integer"},
+          "history": {
+            "type": "object",
+            "required": ["gen", "evals", "best", "best_so_far", "mean", "diversity"],
+            "additionalProperties": false,
+            "properties": {
+              "gen":         {"type": "array", "items": {"type": "integer"}},
+              "evals":       {"type": "array", "items": {"type": "integer"}},
+              "best":        {"type": "array", "items": {"type": "number"}},
+              "best_so_far": {"type": "array", "items": {"type": "number"}},
+              "mean":        {"type": "array", "items": {"type": ["number", "null"]}},
+              "diversity":   {"type": "array", "items": {"type": ["number", "null"]}},
+              "k":           {"type": "array", "items": {"type": "integer"}, "description": "EVL: flee-pozíciók száma (opcionális)"}
+            }
+          },
+          "final": {"type": "number"},
+          "solution": {"type": "array", "items": {"type": "integer"}},
+          "evals_used": {"type": "integer"},
+          "time_sec": {"type": "number"}
+        }
+      }
+    }
+  }
+}
