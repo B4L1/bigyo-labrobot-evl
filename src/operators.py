@@ -60,3 +60,69 @@ def swap_mutation(parent, rng):
         i, j = rng.choice(len(child), size=2, replace=False)
         child[i], child[j] = child[j], child[i]
     return child
+
+
+def update_vl(vl, pop, fitness, alpha, loser_frac):
+    """EVL (A4): VL ← (1−α)·VL + α·ΔVL, új mátrixot ad (a bemenet marad).
+
+    ΔVL az ECM (pozíció × feladat gyakorisági mátrix) a populáció leggyengébb
+    `loser_frac` részéből, a vesztesek számával normálva (értékek 0..1).
+    """
+    pop = np.asarray(pop)
+    n_losers = max(1, int(round(loser_frac * len(pop))))
+    losers = pop[np.argsort(-np.asarray(fitness), kind="stable")[:n_losers]]
+    n = pop.shape[1]
+    delta = np.zeros((n, n))
+    for pos in range(n):
+        delta[pos] = np.bincount(losers[:, pos], minlength=n)
+    delta /= n_losers
+    return (1.0 - alpha) * np.asarray(vl) + alpha * delta
+
+
+VL_EPS = 0.05    # kis alapsúly, hogy a nulla VL-értékű pozíciók is kiválaszthatók legyenek
+
+
+def flee_mutation(parent, vl, k, rng):
+    """EVL flee-mutáció (A4): k „menekülés” a virtuális vesztestől, valószínűségi választással.
+
+    Egy menekülés: a még nem mozgatott pozíciók közül az `i` pozíciót
+    ∝ vl[i, feladat] + VL_EPS súllyal sorsoljuk (a vesztes-szerű helyek
+    valószínűbbek), majd `i` feladatát felcseréljük egy másik pozícióéval, amelyet
+    ∝ (legrosszabb cserepár-VL − a cserepár VL-összege) + VL_EPS súllyal sorsolunk.
+    Így legfeljebb 2k pozíció változik, a kimenet mindig permutáció (javítás nem
+    kell), a szülő és a VL nem változik. A mohó (mindig a legrosszabb / legjobb)
+    választás mérésünk szerint elveszti a diverzitást: lásd `flee_mutation_greedy`.
+    """
+    child = np.array(parent, copy=True)
+    n = len(child)
+    k = min(int(k), n // 2)
+    moved = np.zeros(n, dtype=bool)
+    for _ in range(k):
+        free = np.flatnonzero(~moved)
+        w = vl[free, child[free]] + VL_EPS
+        i = int(rng.choice(free, p=w / w.sum()))
+        cand = free[free != i]
+        score = vl[cand, child[i]] + vl[i, child[cand]]
+        w = (score.max() - score) + VL_EPS
+        j = int(rng.choice(cand, p=w / w.sum()))
+        child[i], child[j] = child[j], child[i]
+        moved[i] = moved[j] = True
+    return child
+
+
+def flee_mutation_greedy(parent, vl, k, rng):
+    """Mohó flee-változat (abláció): mindig a legvesztesebb pozíció és a legjobb cserepartner."""
+    child = np.array(parent, copy=True)
+    n = len(child)
+    k = min(int(k), n // 2)
+    moved = np.zeros(n, dtype=bool)
+    for _ in range(k):
+        free = np.flatnonzero(~moved)
+        free = free[rng.permutation(len(free))]                    # véletlen döntetlen-feloldás
+        i = int(free[np.argmax(vl[free, child[free]])])
+        cand = free[free != i]
+        score = vl[cand, child[i]] + vl[i, child[cand]]
+        j = int(cand[np.argmin(score)])
+        child[i], child[j] = child[j], child[i]
+        moved[i] = moved[j] = True
+    return child
