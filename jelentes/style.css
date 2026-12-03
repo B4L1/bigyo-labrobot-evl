@@ -1,0 +1,24 @@
+@font-face { font-family: "IBM Plex Sans"; src: url("../assets/fonts/IBMPlexSans-Regular.ttf"); font-weight: 400; }
+@font-face { font-family: "IBM Plex Sans"; src: url("../assets/fonts/IBMPlexSans-Medium.ttf"); font-weight: 500; }
+@font-face { font-family: "IBM Plex Sans"; src: url("../assets/fonts/IBMPlexSans-SemiBold.ttf"); font-weight: 600; }
+@font-face { font-family: "IBM Plex Sans"; src: url("../assets/fonts/IBMPlexSans-Bold.ttf"); font-weight: 700; }
+@font-face { font-family: "IBM Plex Mono"; src: url("../assets/fonts/IBMPlexMono-Regular.ttf"); font-weight: 400; }
+@font-face { font-family: "IBM Plex Mono"; src: url("../assets/fonts/IBMPlexMono-SemiBold.ttf"); font-weight: 600; }
+@page { size: A4; margin: 15mm 16mm; }
+body { font-family: "IBM Plex Sans", "DejaVu Sans", sans-serif; font-size: 9.8pt; line-height: 1.48; color: #142229; margin: 0; max-width: none; }
+header { margin: -15mm -16mm 10px; padding: 12mm 16mm 7mm; background: #0f2a33; color: #e8f1f2; }
+h1.title { font-size: 19pt; margin: 0 0 3px; font-weight: 600; letter-spacing: -.01em; }
+p.subtitle { margin: 0; color: #5fd0c0; font-family: "IBM Plex Mono", monospace; font-size: 8pt; letter-spacing: .12em; text-transform: uppercase; }
+p.author, p.date { display: none; }
+h2 { font-size: 12pt; font-weight: 600; margin: 15px 0 5px; padding-bottom: 3px; border-bottom: 1.5px solid #dde4e2; color: #0f2a33; }
+table { border-collapse: collapse; margin: 6px 0; font-size: 8.6pt; width: 100%; }
+th { font-family: "IBM Plex Mono", monospace; font-weight: 500; font-size: 7.4pt; text-transform: uppercase; letter-spacing: .05em; color: #56666e; text-align: left; border-bottom: 1.5px solid #c9d3d1; padding: 4px 6px; }
+td { border-bottom: 1px solid #dde4e2; padding: 4px 6px; }
+blockquote { margin: 8px 0; padding: 6px 12px; background: #fdeef0; border-left: 4px solid #d43f52; color: #6b1622; }
+figure { margin: 8px 0; text-align: center; page-break-inside: avoid; } img { max-width: 100%; }
+figcaption { font-size: 8pt; color: #56666e; text-align: left; }
+code { font-family: "IBM Plex Mono", monospace; font-size: 8.3pt; background: #eef2f1; padding: 0 3px; border-radius: 3px; }
+ul { padding-left: 18px; margin: 4px 0; } li { margin: 2px 0; }
+strong { font-weight: 600; }
+
+figure img { max-height: 88mm; width: auto; max-width: 100%; }
