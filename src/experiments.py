@@ -70,15 +70,20 @@ def build(sizes=SIZES, seeds=SEEDS, budget=BUDGET_EVALS):
 
 
 def main():
+    """Lefuttatja az A-kísérletet; a runs.json csak a GA/EVL-futásokat tartalmazza (A6).
+
+    A véletlen keresés (results/runs_random.json, B szerep) külön fájl: Bali notebookja és a
+    csapat_A.ipynb is `runlog.merge`-dzsel fésüli össze betöltéskor. Itt csak az ELLENŐRZÉS
+    miatt fésüljük össze, kiírni nem.
+    """
     data = build()
     with open(RANDOM_PATH, encoding="utf-8") as f:
         rnd = json.load(f)
-    merged = runlog.merge(data, rnd)
-    errs = runlog.check(merged, "runs_schema/runs.schema.json")
+    errs = runlog.check(runlog.merge(data, rnd), "runs_schema/runs.schema.json")
     assert not errs, errs[:10]
     with open(OUT_PATH, "w", encoding="utf-8") as f:
-        json.dump(merged, f, ensure_ascii=False)
-    print(f"{len(merged['runs'])} futás -> {OUT_PATH}, runlog.check(): 0 hiba", file=sys.stderr)
+        json.dump(data, f, ensure_ascii=False)
+    print(f"{len(data['runs'])} GA/EVL-futás -> {OUT_PATH}, runlog.check() az összefésült adaton: 0 hiba", file=sys.stderr)
 
 
 if __name__ == "__main__":

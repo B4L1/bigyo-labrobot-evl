@@ -16,7 +16,7 @@ Súlyozott késés minimalizálása laborrobot-ütemezési feladaton: klasszikus
 - `csapat_A.ipynb` – az A szerep notebookja (GA, EVL, paramétervizsgálat, statisztika, `EXPECTED`, elvárt–kapott táblázat)
 - `problem.py` – közös költségfüggvény és példányok (`from problem import cost`)
 - `src/` – a B szerep modulai (alapvonalak, statisztika, operátortesztek, runlog) és az A szerepé: `operators.py` (versengő szelekció, PMX, csere, EVL: `update_vl`, `flee_mutation`), `ga.py` (`run_ga`, `run_evl`), `experiments.py` (A5–A6 kísérletek), `plots_a.py`
-- `results/` – példányok, véletlen keresés (`runs_random.json`), az összes futás (`runs.json`, 1320 futás) és az A5 ábra
+- `results/` – példányok, véletlen keresés (`runs_random.json`, B), az A-futások (`runs.json`, 1200 GA/EVL-futás) és az A5 ábra
 - `keresztellenorzes_jegyzokonyv.md` – a keresztellenőrzések jegyzőkönyve (részben kitöltendő)
 - `runs_schema/` – a futásnapló közös formátuma (runs.json v1.0): séma, `runlog.py` segédmodul, szintetikus példa és demó ábrák
 - `requirements.txt`
