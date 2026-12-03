@@ -17,9 +17,8 @@ Súlyozott késés minimalizálása laborrobot-ütemezési feladaton: klasszikus
 - `src/` – a B szerep modulai (alapvonalak, statisztika, operátortesztek, runlog) és az A szerepé: `operators.py` (versengő szelekció, PMX, csere, EVL: `update_vl`, `flee_mutation`), `ga.py` (`run_ga`, `run_evl`), `experiments.py` (A5–A6 kísérletek), `plots_a.py`
 - `results/` – példányok, véletlen keresés (`runs_random.json`, B), az A-futások (`runs.json`, 1200 GA/EVL-futás) és az A5 ábra
 - `dashboard/index.html` – az offline dashboard (egyetlen fájl, internet nélkül fut)
-- `jelentes/` – a csapatjelentés (`csapat_jelentes.md`, `.pdf`) és ábrái
-- `elonezet/` – a bemutató PDF-je (`bemutato.pdf`) és a dashboard képernyőképei
-- `results/abrak/` – a notebook ábrái (PNG)
+- `jelentes/` – a csapatjelentés (`csapat_jelentes.md`, `.pdf`) és a benne szereplő 4 ábra (`abrak/`)
+- `results/abrak/` – a notebook futtatáskor ide írja az ábrákat (PNG; nincs verziókezelve)
 - `keresztellenorzes_jegyzokonyv.md` – a keresztellenőrzések jegyzőkönyve (részben kitöltendő)
 - `runs_schema/` – a futásnapló közös formátuma (runs.json v1.0): séma, `runlog.py` segédmodul, példa naplók és ábrák
 - `requirements.txt`
