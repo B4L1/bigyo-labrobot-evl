@@ -29,6 +29,7 @@ jupyter notebook csapat_B.ipynb
 jupyter notebook csapat_A.ipynb
 python -m src.experiments      # a teljes A5–A6 kísérlet újrafuttatása (≈ 6 perc) -> results/runs.json
 pytest src/test_operators.py   # B tesztjei az A operátoraira
+python -m src.crosscheck_a     # A független újraszámítása B adataira, fitneszére és naplóira (26 ellenőrzés)
 ```
 
 Colabban: `!git clone https://github.com/B4L1/bigyo-labrobot-evl.git` (privát repó, hozzáférés szükséges).
